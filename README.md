@@ -1,9 +1,9 @@
-Company: Codetech IT Solutions
-Name: Sajda Sabnam
-Intern ID: CTIS6245
-Domain: MERN Stack Web Development
-Duration: 8 Weeks
-Mentor: Neela Santosh
+**Company:** Codetech IT Solutions  
+**Name:** Sajda Sabnam  
+**Intern ID:** CTIS6245  
+**Domain:** MERN Stack Web Development  
+**Duration:** 8 Weeks  
+**Mentor:** Neela Santosh
 
 # Productivity Tracker Chrome Extension
 
