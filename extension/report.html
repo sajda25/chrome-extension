@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Productivity Report</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      padding: 40px;
+    }
+    
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+      padding-bottom: 30px;
+      border-bottom: 3px solid #667eea;
+    }
+    
+    h1 {
+      font-size: 36px;
+      color: #667eea;
+      margin-bottom: 10px;
+    }
+    
+    .date {
+      color: #666;
+      font-size: 18px;
+    }
+    
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+    
+    .summary-card {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+    }
+    
+    .summary-card h3 {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      opacity: 0.9;
+      margin-bottom: 12px;
+    }
+    
+    .summary-card .value {
+      font-size: 36px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    
+    .summary-card .sublabel {
+      font-size: 14px;
+      opacity: 0.8;
+    }
+    
+    .section {
+      margin-bottom: 40px;
+    }
+    
+    .section h2 {
+      font-size: 24px;
+      color: #333;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #f3f4f6;
+    }
+    
+    .site-list {
+      background: #f9fafb;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    
+    .site-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px;
+      border-bottom: 1px solid #e5e7eb;
+      transition: background 0.2s;
+    }
+    
+    .site-item:hover {
+      background: white;
+    }
+    
+    .site-item:last-child {
+      border-bottom: none;
+    }
+    
+    .site-info {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    
+    .site-rank {
+      background: #667eea;
+      color: white;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    
+    .site-name {
+      font-weight: 600;
+      font-size: 16px;
+      color: #333;
+    }
+    
+    .site-stats {
+      display: flex;
+      gap: 30px;
+      align-items: center;
+    }
+    
+    .stat {
+      text-align: center;
+    }
+    
+    .stat-label {
+      font-size: 12px;
+      color: #666;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .stat-value {
+      font-size: 20px;
+      font-weight: 700;
+      color: #667eea;
+      margin-top: 4px;
+    }
+    
+    .progress-bar {
+      width: 200px;
+      height: 8px;
+      background: #e5e7eb;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+      transition: width 0.5s;
+    }
+    
+    .actions {
+      text-align: center;
+      margin-top: 40px;
+    }
+    
+    .btn {
+      padding: 14px 32px;
+      background: #667eea;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin: 0 10px;
+    }
+    
+    .btn:hover {
+      background: #5568d3;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+    }
+    
+    .chart-container {
+      background: #f9fafb;
+      padding: 30px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+    
+    canvas {
+      max-width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📊 Productivity Report</h1>
+      <div class="date" id="reportDate"></div>
+    </header>
+    
+    <div class="summary">
+      <div class="summary-card">
+        <h3>Total Time</h3>
+        <div class="value" id="totalTime">0h 0m</div>
+        <div class="sublabel">Tracked today</div>
+      </div>
+      <div class="summary-card">
+        <h3>Productive Time</h3>
+        <div class="value" id="productiveTime">0h 0m</div>
+        <div class="sublabel" id="productivePercent">0% of total</div>
+      </div>
+      <div class="summary-card">
+        <h3>Distracting Time</h3>
+        <div class="value" id="distractingTime">0h 0m</div>
+        <div class="sublabel" id="distractingPercent">0% of total</div>
+      </div>
+      <div class="summary-card">
+        <h3>Websites Visited</h3>
+        <div class="value" id="sitesCount">0</div>
+        <div class="sublabel">Unique domains</div>
+      </div>
+    </div>
+    
+    <div class="section">
+      <h2>Top Websites</h2>
+      <div class="site-list" id="topSitesList">
+        <div class="empty-state" style="padding: 40px; text-align: center; color: #999;">
+          No activity tracked yet
+        </div>
+      </div>
+    </div>
+    
+    <div class="actions">
+      <button class="btn" onclick="exportReport()">Export Report</button>
+      <button class="btn" onclick="syncToBackend()">Sync to Cloud</button>
+    </div>
+  </div>
+  
+  <script src="report.js"></script>
+</body>
+</html>

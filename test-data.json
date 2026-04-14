@@ -1,0 +1,171 @@
+{
+  "users": [
+    {
+      "email": "demo@example.com",
+      "password": "demo123456"
+    }
+  ],
+  "sampleTrackingData": [
+    {
+      "date": "2026-03-01",
+      "dailyStats": {
+        "productive": 25200,
+        "distracting": 7200
+      },
+      "siteStats": {
+        "github.com": {
+          "time": 10800,
+          "visits": 25,
+          "lastVisit": "2026-03-01T16:30:00Z"
+        },
+        "stackoverflow.com": {
+          "time": 7200,
+          "visits": 15,
+          "lastVisit": "2026-03-01T15:45:00Z"
+        },
+        "docs.google.com": {
+          "time": 5400,
+          "visits": 10,
+          "lastVisit": "2026-03-01T14:20:00Z"
+        },
+        "linkedin.com": {
+          "time": 1800,
+          "visits": 5,
+          "lastVisit": "2026-03-01T12:00:00Z"
+        },
+        "youtube.com": {
+          "time": 3600,
+          "visits": 8,
+          "lastVisit": "2026-03-01T17:00:00Z"
+        },
+        "reddit.com": {
+          "time": 1800,
+          "visits": 12,
+          "lastVisit": "2026-03-01T13:30:00Z"
+        },
+        "twitter.com": {
+          "time": 1800,
+          "visits": 20,
+          "lastVisit": "2026-03-01T16:00:00Z"
+        }
+      }
+    },
+    {
+      "date": "2026-02-29",
+      "dailyStats": {
+        "productive": 21600,
+        "distracting": 5400
+      },
+      "siteStats": {
+        "github.com": {
+          "time": 9000,
+          "visits": 20,
+          "lastVisit": "2026-02-29T16:00:00Z"
+        },
+        "stackoverflow.com": {
+          "time": 6300,
+          "visits": 12,
+          "lastVisit": "2026-02-29T15:00:00Z"
+        },
+        "medium.com": {
+          "time": 4500,
+          "visits": 8,
+          "lastVisit": "2026-02-29T14:00:00Z"
+        },
+        "youtube.com": {
+          "time": 2700,
+          "visits": 6,
+          "lastVisit": "2026-02-29T17:00:00Z"
+        },
+        "facebook.com": {
+          "time": 1800,
+          "visits": 10,
+          "lastVisit": "2026-02-29T12:30:00Z"
+        },
+        "instagram.com": {
+          "time": 900,
+          "visits": 5,
+          "lastVisit": "2026-02-29T11:00:00Z"
+        }
+      }
+    },
+    {
+      "date": "2026-02-28",
+      "dailyStats": {
+        "productive": 28800,
+        "distracting": 3600
+      },
+      "siteStats": {
+        "github.com": {
+          "time": 12600,
+          "visits": 30,
+          "lastVisit": "2026-02-28T17:00:00Z"
+        },
+        "vscode.dev": {
+          "time": 7200,
+          "visits": 15,
+          "lastVisit": "2026-02-28T16:00:00Z"
+        },
+        "stackoverflow.com": {
+          "time": 5400,
+          "visits": 18,
+          "lastVisit": "2026-02-28T15:00:00Z"
+        },
+        "notion.so": {
+          "time": 3600,
+          "visits": 8,
+          "lastVisit": "2026-02-28T14:00:00Z"
+        },
+        "youtube.com": {
+          "time": 2700,
+          "visits": 5,
+          "lastVisit": "2026-02-28T12:00:00Z"
+        },
+        "twitter.com": {
+          "time": 900,
+          "visits": 8,
+          "lastVisit": "2026-02-28T11:00:00Z"
+        }
+      }
+    }
+  ],
+  "productiveSites": [
+    "github.com",
+    "stackoverflow.com",
+    "docs.google.com",
+    "developer.mozilla.org",
+    "medium.com",
+    "linkedin.com",
+    "notion.so",
+    "trello.com",
+    "asana.com",
+    "slack.com"
+  ],
+  "distractingSites": [
+    "facebook.com",
+    "twitter.com",
+    "instagram.com",
+    "reddit.com",
+    "youtube.com",
+    "tiktok.com",
+    "netflix.com",
+    "twitch.tv"
+  ],
+  "blockedSites": [
+    "facebook.com",
+    "instagram.com"
+  ],
+  "settings": {
+    "trackingEnabled": true,
+    "blockingEnabled": true,
+    "workHoursOnly": false,
+    "workHoursStart": "09:00",
+    "workHoursEnd": "17:00",
+    "breakReminders": true,
+    "productivityAlerts": true,
+    "dailySummary": true,
+    "breakInterval": 60,
+    "theme": "auto",
+    "autoSync": true
+  }
+}

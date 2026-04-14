@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Productivity Tracker - Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>⚙️ Settings & Preferences</h1>
+    </header>
+
+    <div class="content">
+      <!-- Authentication Section -->
+      <section class="section">
+        <h2>🔐 Account</h2>
+        <div id="authSection">
+          <div id="loginForm">
+            <input type="email" id="emailInput" placeholder="Email">
+            <input type="password" id="passwordInput" placeholder="Password">
+            <button id="loginBtn" class="btn btn-primary">Login</button>
+            <button id="registerBtn" class="btn btn-secondary">Register</button>
+          </div>
+          <div id="userInfo" style="display: none;">
+            <p>Logged in as: <span id="userEmail"></span></p>
+            <button id="logoutBtn" class="btn btn-danger">Logout</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tracking Settings -->
+      <section class="section">
+        <h2>📊 Tracking Settings</h2>
+        <div class="setting-item">
+          <label>
+            <input type="checkbox" id="trackingEnabled" checked>
+            <span>Enable time tracking</span>
+          </label>
+        </div>
+        <div class="setting-item">
+          <label>
+            <input type="checkbox" id="workHoursOnly">
+            <span>Track only during work hours</span>
+          </label>
+        </div>
+        <div class="setting-row">
+          <label>Work hours:</label>
+          <input type="time" id="workHoursStart" value="09:00">
+          <span>to</span>
+          <input type="time" id="workHoursEnd" value="17:00">
+        </div>
+      </section>
+
+      <!-- Blocking Settings -->
+      <section class="section">
+        <h2>🚫 Website Blocking</h2>
+        <div class="setting-item">
+          <label>
+            <input type="checkbox" id="blockingEnabled">
+            <span>Enable website blocking</span>
+          </label>
+        </div>
+        <div class="blocked-sites">
+          <h3>Blocked Websites</h3>
+          <div id="blockedSitesList" class="sites-list"></div>
+          <div class="add-site">
+            <input type="text" id="newBlockedSite" placeholder="Enter website (e.g., facebook.com)">
+            <button id="addBlockedBtn" class="btn btn-small">Add</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Site Categories -->
+      <section class="section">
+        <h2>📁 Site Categories</h2>
+        <div class="categories">
+          <div class="category">
+            <h3>Distracting Sites</h3>
+            <div id="distractingSitesList" class="sites-list"></div>
+            <div class="add-site">
+              <input type="text" id="newDistractingSite" placeholder="Add distracting site">
+              <button id="addDistractingBtn" class="btn btn-small">Add</button>
+            </div>
+          </div>
+          <div class="category">
+            <h3>Productive Sites</h3>
+            <div id="productiveSitesList" class="sites-list"></div>
+            <div class="add-site">
+              <input type="text" id="newProductiveSite" placeholder="Add productive site">
+              <button id="addProductiveBtn" class="btn btn-small">Add</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Data Management -->
+      <section class="section">
+        <h2>💾 Data Management</h2>
+        <div class="data-actions">
+          <button id="exportBtn" class="btn btn-secondary">Export Data</button>
+          <button id="clearBtn" class="btn btn-danger">Clear All Data</button>
+          <button id="syncNowBtn" class="btn btn-primary">Sync Now</button>
+        </div>
+        <div class="setting-item">
+          <label>
+            <input type="checkbox" id="autoSync" checked>
+            <span>Automatically sync data every 30 minutes</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Save Button -->
+      <div class="save-section">
+        <button id="saveBtn" class="btn btn-primary btn-large">Save Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+/* Dark Theme Styles */
+
+:root {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f9fafb;
+  --bg-gradient-start: #667eea;
+  --bg-gradient-end: #764ba2;
+  --text-primary: #333333;
+  --text-secondary: #666666;
+  --text-on-gradient: #ffffff;
+  --border-color: #e5e7eb;
+  --shadow-color: rgba(0, 0, 0, 0.1);
+  --accent-color: #667eea;
+  --success-color: #10b981;
+  --danger-color: #ef4444;
+}
+
+[data-theme="dark"] {
+  --bg-primary: #1a1a2e;
+  --bg-secondary: #16213e;
+  --bg-gradient-start: #667eea;
+  --bg-gradient-end: #764ba2;
+  --text-primary: #e5e7eb;
+  --text-secondary: #9ca3af;
+  --text-on-gradient: #ffffff;
+  --border-color: #374151;
+  --shadow-color: rgba(0, 0, 0, 0.3);
+  --accent-color: #818cf8;
+  --success-color: #34d399;
+  --danger-color: #f87171;
+}
+
+/* Apply theme variables to existing elements */
+body[data-theme="dark"] {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .container {
+  background: var(--bg-primary);
+}
+
+[data-theme="dark"] .section,
+[data-theme="dark"] .stat-card,
+[data-theme="dark"] .current-site,
+[data-theme="dark"] .top-sites,
+[data-theme="dark"] .quick-block {
+  background: var(--bg-secondary) !important;
+  border-color: var(--border-color);
+}
+
+[data-theme="dark"] .site-info,
+[data-theme="dark"] .site-item {
+  background: var(--bg-primary) !important;
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] input,
+[data-theme="dark"] select {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  border-color: var(--border-color);
+}
+
+[data-theme="dark"] .btn-secondary {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border-color: var(--border-color);
+}
+
+[data-theme="dark"] .stat-label,
+[data-theme="dark"] .empty-state {
+  color: var(--text-secondary);
+}
+
+[data-theme="dark"] h1,
+[data-theme="dark"] h2,
+[data-theme="dark"] h3 {
+  color: var(--text-primary);
+}
+
+/* Theme toggle button */
+.theme-toggle {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 5px;
+  transition: transform 0.2s;
+  margin-left: 10px;
+}
+
+.theme-toggle:hover {
+  transform: scale(1.1);
+}
